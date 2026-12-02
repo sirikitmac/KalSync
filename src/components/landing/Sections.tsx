@@ -19,7 +19,6 @@ import {
   Route,
   ShieldCheck,
   Smartphone,
-  Users,
 } from '../common/icons'
 import { AlertScreen, MapScreen, Phone } from './Phone'
 
@@ -205,7 +204,7 @@ function StepAlert() {
 
 export function Offices() {
   const ref = useReveal<HTMLElement>()
-  const items = [...ORGANIZATIONS.map((o) => ({ name: o.name, short: o.short, Icon: o.icon, color: o.color })), { name: 'Land Transportation Office', short: 'LTO', Icon: Users, color: '#0F766E' }]
+  const items = ORGANIZATIONS.map((o) => ({ id: o.id, name: o.name, short: o.short, Icon: o.icon, color: o.color }))
   return (
     <section id="offices" ref={ref} className="reveal overflow-hidden border-y border-line bg-surface py-10">
       <p className="container-page text-center text-[15px] font-medium text-muted">Reports go to the offices that can act on them</p>
@@ -222,6 +221,11 @@ export function Offices() {
           ))}
         </div>
       </div>
+      <p className="container-page mt-6 text-center">
+        <Link to="/offices" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-forest hover:underline dark:text-brand">
+          See every office and how to reach them <ArrowRight className="size-4" weight="bold" />
+        </Link>
+      </p>
     </section>
   )
 }

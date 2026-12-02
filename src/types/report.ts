@@ -38,7 +38,7 @@ export interface StockPhoto {
 }
 
 /** Offices a report can be routed to (see data/organizations.ts). */
-export type OrgId = 'barangay' | 'ictpmo' | 'icdrrmo' | 'ceo' | 'dpwh' | 'pnp'
+export type OrgId = 'barangay' | 'ictpmo' | 'icdrrmo' | 'ceo' | 'dpwh' | 'pnp' | 'lto'
 
 /**
  * Advisory = informational (community or office heads-up).

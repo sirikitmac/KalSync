@@ -6,7 +6,7 @@ import { BottomSheet, type Detent } from '../components/app/BottomSheet'
 import { ReportGallery, ViewToggle, useReportView } from '../components/app/ReportGallery'
 import { CategoryChips, FollowCard, PanelHeader, ReportRow, SectionTitle, StatTiles } from '../components/app/PanelParts'
 import { NotificationCenter } from '../components/alerts/NotificationCenter'
-import { ArrowLeft, Bell, BookOpen, Car, CheckCircle2, ChevronRight, Clock, Compass, House, Lock, Megaphone, LoaderCircle, LocateFixed, Expand, Menu, Navigation, Shrink, X } from '../components/common/icons'
+import { ArrowLeft, Bell, BookOpen, Building2, Car, CheckCircle2, ChevronRight, Clock, Compass, House, Lock, Megaphone, LoaderCircle, LocateFixed, Expand, Menu, Navigation, Shrink, X } from '../components/common/icons'
 import { LogoMark } from '../components/common/Logo'
 import { PlaceSearch } from '../components/common/PlaceSearch'
 import { ThemeToggle } from '../components/common/ThemeToggle'
@@ -532,6 +532,9 @@ function AppMenu() {
           </Link>
           <Link to="/history" className={item}>
             <Clock className="size-5 text-muted" /> Report history
+          </Link>
+          <Link to="/offices" className={item}>
+            <Building2 className="size-5 text-muted" /> Offices and agencies
           </Link>
           <Link to="/help" className={item}>
             <BookOpen className="size-5 text-muted" /> How to use KaDaan
