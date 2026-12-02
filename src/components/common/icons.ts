@@ -41,6 +41,7 @@ export {
   Envelope as Mail,
   MapPin,
   Phone,
+  DownloadSimple as Download,
   PencilSimple as Pencil,
   MapPinSimpleArea as MapPinOff,
   MapPinArea as MapPinned,
