@@ -6,7 +6,8 @@ import { BottomSheet, type Detent } from '../components/app/BottomSheet'
 import { ReportGallery, ViewToggle, useReportView } from '../components/app/ReportGallery'
 import { CategoryChips, FollowCard, PanelHeader, ReportRow, SectionTitle, StatTiles } from '../components/app/PanelParts'
 import { NotificationCenter } from '../components/alerts/NotificationCenter'
-import { ArrowLeft, Bell, BookOpen, Building2, Car, CheckCircle2, ChevronRight, Clock, Compass, House, Lock, Megaphone, LoaderCircle, LocateFixed, Expand, Menu, Navigation, Shrink, X } from '../components/common/icons'
+import { ArrowLeft, Bell, BookOpen, Building2, Download, Car, CheckCircle2, ChevronRight, Clock, Compass, House, Lock, Megaphone, LoaderCircle, LocateFixed, Expand, Menu, Navigation, Shrink, X } from '../components/common/icons'
+import { useInstall } from '../lib/installApp'
 import { LogoMark } from '../components/common/Logo'
 import { PlaceSearch } from '../components/common/PlaceSearch'
 import { ThemeToggle } from '../components/common/ThemeToggle'
@@ -179,6 +180,17 @@ export function MapPage() {
     if (!desktop) setDetent('half')
     drive.start()
   }
+
+  // Shortcuts on the installed app's icon: ?report=1 opens the report form, ?drive=1 starts drive mode.
+  const shortcut = params.get('report') ? 'report' : params.get('drive') ? 'drive' : params.get('source') ? 'app' : null
+  useEffect(() => {
+    if (!shortcut) return
+    if (shortcut === 'report') openModal('report')
+    if (shortcut === 'drive') startDrive()
+    setParams({}, { replace: true })
+    // Runs once per shortcut; startDrive is a fresh function each render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shortcut])
 
   const recenter = () => {
     const c = SCOPES.iligan.center
@@ -488,8 +500,9 @@ function MapButton({ label, onClick, children, active }: { label: string; onClic
 function AppMenu() {
   const [open, setOpen] = useState(false)
   const [alertOpen, setAlertOpen] = useState(false)
-  const { openModal } = useApp()
+  const { openModal, pushToast } = useApp()
   const { profile, isStaff, demo, signOut } = useAuth()
+  const { mode: installMode, install } = useInstall()
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return
@@ -539,6 +552,21 @@ function AppMenu() {
           <Link to="/help" className={item}>
             <BookOpen className="size-5 text-muted" /> How to use KaDaan
           </Link>
+          {installMode && (
+            <button
+              onClick={async () => {
+                setOpen(false)
+                if (installMode === 'prompt') {
+                  if (await install()) pushToast({ tone: 'success', title: 'KaDaan installed', description: 'Open it from its icon on your home screen.' })
+                } else {
+                  pushToast({ tone: 'info', title: 'Install on iPhone', description: 'Tap the Share button in Safari, then Add to Home Screen.' })
+                }
+              }}
+              className={item}
+            >
+              <Download className="size-5 text-muted" /> Install the app
+            </button>
+          )}
           <button
             onClick={() => {
               setOpen(false)

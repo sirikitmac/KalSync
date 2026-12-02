@@ -5,8 +5,10 @@ import {
   BadgeCheck,
   Bell,
   Camera,
+  Car,
   CheckCircle2,
   Clock,
+  Download,
   Expand,
   FileBadge,
   Hand,
@@ -26,7 +28,7 @@ const ROAD_USERS: Topic[] = [
     icon: Map,
     title: 'Read the map',
     steps: [
-      'Open the map. Each pin is an active report; its color shows the kind of problem.',
+      'Open the map. Each pin is an active report. Its color shows how serious it is (red high, orange medium, yellow low) and its icon shows the kind of problem.',
       'The tiles at the top of the panel count active reports, road closures, and high-risk hazards. Tap one to show only those.',
       'Drag the panel’s handle up or down to see more of the list or more of the map.',
     ],
@@ -96,6 +98,26 @@ const ROAD_USERS: Topic[] = [
     icon: Clock,
     title: 'Look up past reports',
     steps: ['Open Report history from the ☰ menu or the bottom of the list.', 'Use the tabs for Resolved, Official closures, and Rejected, or search by road or report ID.'],
+  },
+  {
+    icon: Car,
+    title: 'Drive to a place',
+    steps: [
+      'Tap the green Drive button, then search for a place or tap the map to drop a destination.',
+      'Check the route, the travel time and the reports along the way, then tap Start. Tap Demo to watch the trip play on its own.',
+      'Voice alerts warn you before each report on the route. Turn them off with the speaker button.',
+    ],
+    note: 'Keep your eyes on the road. Set the destination before you start driving.',
+  },
+  {
+    icon: Download,
+    title: 'Install KaDaan on your phone',
+    steps: [
+      'Android: open KaDaan in Chrome, then tap Install the app in the ☰ menu (or Install app in Chrome’s menu).',
+      'iPhone: open KaDaan in Safari, tap the Share button, then Add to Home Screen.',
+      'KaDaan then opens from its own icon, full screen, like any other app. It updates by itself.',
+    ],
+    note: 'No app store needed. Long-press the icon for shortcuts to Report and Drive (Android).',
   },
 ]
 

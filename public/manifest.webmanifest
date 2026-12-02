@@ -1,0 +1,24 @@
+{
+  "name": "KaDaan · Road status for Iligan City",
+  "short_name": "KaDaan",
+  "description": "Road closures, hazards and detours in Iligan City, and road reports sent to the offices that can act on them.",
+  "id": "/",
+  "start_url": "/map?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f5f3",
+  "theme_color": "#f4f5f3",
+  "lang": "en-PH",
+  "categories": ["navigation", "travel", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Report a road issue", "short_name": "Report", "url": "/map?report=1", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Drive", "short_name": "Drive", "url": "/map?drive=1", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
