@@ -40,6 +40,8 @@ export {
   Lock,
   Envelope as Mail,
   MapPin,
+  Phone,
+  PencilSimple as Pencil,
   MapPinSimpleArea as MapPinOff,
   MapPinArea as MapPinned,
   MapTrifold as Map,

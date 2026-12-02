@@ -19,7 +19,6 @@ import {
   Route,
   ShieldCheck,
   Smartphone,
-  Users,
 } from '../common/icons'
 import { AlertScreen, MapScreen, Phone } from './Phone'
 
@@ -36,10 +35,7 @@ export function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-canvas/40 via-canvas/75 to-canvas" />
       <div className="container-page flex flex-col items-center pt-16 text-center sm:pt-24">
-        <p className="hero-in glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-card">
-          <span className="size-1.5 rounded-full bg-brand" /> For drivers and commuters in Iligan City
-        </p>
-        <h1 className="hero-in mt-6 max-w-3xl text-[44px] leading-[1.02] font-bold tracking-[-0.035em] text-ink sm:text-[64px] lg:text-[76px]" style={{ '--d': '80ms' } as React.CSSProperties}>
+        <h1 className="hero-in max-w-3xl text-[44px] leading-[1.02] font-bold tracking-[-0.035em] text-ink sm:text-[64px] lg:text-[76px]" style={{ '--d': '80ms' } as React.CSSProperties}>
           Know What’s Ahead
           <br />
       
@@ -208,7 +204,7 @@ function StepAlert() {
 
 export function Offices() {
   const ref = useReveal<HTMLElement>()
-  const items = [...ORGANIZATIONS.map((o) => ({ name: o.name, short: o.short, Icon: o.icon, color: o.color })), { name: 'Land Transportation Office', short: 'LTO', Icon: Users, color: '#0F766E' }]
+  const items = ORGANIZATIONS.map((o) => ({ id: o.id, name: o.name, short: o.short, Icon: o.icon, color: o.color }))
   return (
     <section id="offices" ref={ref} className="reveal overflow-hidden border-y border-line bg-surface py-10">
       <p className="container-page text-center text-[15px] font-medium text-muted">Reports go to the offices that can act on them</p>
@@ -225,6 +221,11 @@ export function Offices() {
           ))}
         </div>
       </div>
+      <p className="container-page mt-6 text-center">
+        <Link to="/offices" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-forest hover:underline dark:text-brand">
+          See every office and how to reach them <ArrowRight className="size-4" weight="bold" />
+        </Link>
+      </p>
     </section>
   )
 }
