@@ -1,4 +1,4 @@
-import type { StockPhoto } from '../types/report'
+import type { IncidentCategory, StockPhoto } from '../types/report'
 
 /**
  * Freely licensed stock photos for DEMO reports, hotlinked from Wikimedia Commons.
@@ -94,3 +94,53 @@ export const DEMO_PHOTOS: Record<string, StockPhoto> = {
     sourceUrl: "https://commons.wikimedia.org/wiki/File:FEMA_-_32096_-_Cars_drives_though_flooded_street_in_an_Oklahoma_neighborhood.jpg",
   },
 }
+
+/** Extra photos for categories the list above does not cover. */
+const EXTRA_PHOTOS: Record<'event' | 'parking', StockPhoto> = {
+  event: {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Holy_Week_Procession,_Tabaco,_Bicol,_Philippines.jpg/960px-Holy_Week_Procession,_Tabaco,_Bicol,_Philippines.jpg',
+    title: 'Holy Week Procession, Tabaco, Bicol, Philippines.jpg',
+    author: 'Ray in Manila',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Holy_Week_Procession,_Tabaco,_Bicol,_Philippines.jpg',
+  },
+  parking: {
+    src: 'https://wiki.openstreetmap.org/w/images/a/a5/Mapillary_parking_shoulder.jpg',
+    title: 'Mapillary parking shoulder.jpg',
+    author: 'cafeconleche',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    sourceUrl: 'https://wiki.openstreetmap.org/wiki/File:Mapillary_parking_shoulder.jpg',
+  },
+}
+
+/** Stock photos grouped by the incident type they show. */
+const BY_CATEGORY: Record<IncidentCategory, StockPhoto[]> = {
+  pothole: [DEMO_PHOTOS['DEMO-ILG-001'], DEMO_PHOTOS['DEMO-ILG-009']],
+  flooding: [DEMO_PHOTOS['DEMO-ILG-002'], DEMO_PHOTOS['DEMO-ILG-011']],
+  obstruction: [DEMO_PHOTOS['DEMO-ILG-003']],
+  construction: [DEMO_PHOTOS['DEMO-ILG-004']],
+  debris: [DEMO_PHOTOS['DEMO-ILG-005']],
+  landslide: [DEMO_PHOTOS['DEMO-ILG-006']],
+  traffic: [DEMO_PHOTOS['DEMO-ILG-007']],
+  accident: [DEMO_PHOTOS['DEMO-ILG-008']],
+  other: [DEMO_PHOTOS['DEMO-ILG-010']],
+  event: [EXTRA_PHOTOS.event],
+  parking: [EXTRA_PHOTOS.parking],
+}
+
+/**
+ * A stock photo for a sample report, picked by its category. The same report
+ * always gets the same photo. Only for sample data: real reports show the
+ * reporter's own photo or none.
+ */
+export function stockPhotoFor(id: string, category: IncidentCategory): StockPhoto {
+  const list = BY_CATEGORY[category] ?? BY_CATEGORY.other
+  let h = 0
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0
+  return list[h % list.length]
+}
+
+/** Sample reports seeded in the database (supabase/migrations/*_seed_demo_reports.sql). */
+export const isSampleReport = (id: string) => id.startsWith('KD-DEMO-')

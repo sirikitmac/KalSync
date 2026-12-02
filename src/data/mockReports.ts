@@ -1,5 +1,5 @@
 import type { Report } from '../types/report'
-import { DEMO_PHOTOS } from './demoPhotos'
+import { DEMO_PHOTOS, stockPhotoFor } from './demoPhotos'
 
 /**
  * DEMO DATA — illustrative sample reports only.
@@ -328,8 +328,8 @@ const OFFICIAL: Report[] = [
 ]
 
 export const MOCK_REPORTS: Report[] = [
-  ...OFFICIAL,
-  ...SEED.map((r) => ({ ...r, ...DETAILS[r.id], photo: DEMO_PHOTOS[r.id] })),
+  ...OFFICIAL.map((r) => ({ ...r, photo: r.photo ?? stockPhotoFor(r.id, r.category) })),
+  ...SEED.map((r) => ({ ...r, ...DETAILS[r.id], photo: DEMO_PHOTOS[r.id] ?? stockPhotoFor(r.id, r.category) })),
 ]
 
 /**

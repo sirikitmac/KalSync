@@ -1,4 +1,5 @@
 import { MOCK_REPORTS } from '../data/mockReports'
+import { isSampleReport, stockPhotoFor } from '../data/demoPhotos'
 import { getDeviceId } from '../lib/deviceId'
 import { PHOTO_BUCKET, supabase } from '../lib/supabase'
 import type { Coordinates, IncidentCategory, NewReportInput, OrgId, Report, ReportStatus, Severity } from '../types/report'
@@ -189,6 +190,8 @@ class SupabaseReportService implements ReportService {
       province: row.province,
       coordinates: row.lat != null && row.lng != null ? { lat: row.lat, lng: row.lng } : undefined,
       imageKey: row.photo_path ? `sb:${row.photo_path}` : undefined,
+      // Sample reports have no real photo: show a stock photo of the same kind of incident.
+      photo: !row.photo_path && isSampleReport(row.id) ? stockPhotoFor(row.id, row.category) : undefined,
       createdAt: row.created_at,
       status: row.status,
       statusUpdatedAt: row.status_updated_at ?? undefined,
