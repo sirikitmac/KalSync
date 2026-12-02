@@ -36,10 +36,7 @@ export function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-canvas/40 via-canvas/75 to-canvas" />
       <div className="container-page flex flex-col items-center pt-16 text-center sm:pt-24">
-        <p className="hero-in glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-card">
-          <span className="size-1.5 rounded-full bg-brand" /> For drivers and commuters in Iligan City
-        </p>
-        <h1 className="hero-in mt-6 max-w-3xl text-[44px] leading-[1.02] font-bold tracking-[-0.035em] text-ink sm:text-[64px] lg:text-[76px]" style={{ '--d': '80ms' } as React.CSSProperties}>
+        <h1 className="hero-in max-w-3xl text-[44px] leading-[1.02] font-bold tracking-[-0.035em] text-ink sm:text-[64px] lg:text-[76px]" style={{ '--d': '80ms' } as React.CSSProperties}>
           Know What’s Ahead
           <br />
       
